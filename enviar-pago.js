@@ -25,24 +25,19 @@ const destinatarios = [
 
 async function enviarPagos() {
   try {
-    // Validar SECRET_KEY
     if (!SECRET_KEY) {
       throw new Error('🔐 SECRET_KEY no encontrado en el archivo .env');
     }
-
-    // Cargar la cuenta fuente
+    
     let sourceAccount = await server.loadAccount(Keypair.fromSecret(SECRET_KEY).publicKey());
 
-    // Verificar saldo suficiente (2 XLM x 3 + fees)
     const xlmBalance = sourceAccount.balances.find(b => b.asset_type === 'native')?.balance || '0';
     console.log(`💰 Balance actual: ${xlmBalance} XLM\n`);
     if (Number(xlmBalance) < 6 + 0.00003) {
       throw new Error('🚫 Saldo insuficiente para enviar 2 XLM a 3 cuentas.');
     }
 
-    // Enviar pagos secuencialmente
     for (const { publicKey, memo } of destinatarios) {
-      // Validar clave pública
       if (!publicKey || !publicKey.startsWith('G') || publicKey.length !== 56) {
         console.error(`❌ Clave pública inválida: ${publicKey}`);
         continue;
@@ -50,7 +45,6 @@ async function enviarPagos() {
 
       console.log(`🚀 Iniciando pago de 2 XLM a ${publicKey} con memo: ${memo}...\n`);
 
-      // Construir transacción
       const transaction = new TransactionBuilder(sourceAccount, {
         fee: BASE_FEE,
         networkPassphrase: networkPassphrase,
@@ -64,10 +58,8 @@ async function enviarPagos() {
         .setTimeout(30)
         .build();
 
-      // Firmar transacción
       transaction.sign(Keypair.fromSecret(SECRET_KEY));
 
-      // Enviar transacción
       const result = await server.submitTransaction(transaction);
       console.log(`🎉 PAGO EXITOSO a ${publicKey}!`);
       console.log(`💸 Enviaste: 2 XLM`);
@@ -75,7 +67,6 @@ async function enviarPagos() {
       console.log(`📝 Memo: ${memo}`);
       console.log('------------------------\n');
 
-      // Actualizar cuenta fuente para la siguiente transacción
       sourceAccount = await server.loadAccount(Keypair.fromSecret(SECRET_KEY).publicKey());
     }
 
