@@ -49,7 +49,7 @@ Bienvenida a mi tarea de la Clase 2 de Código Futura, donde me lancé al mundo 
 - **crear-cuenta.js** 🔑: Crea cuentas nuevas y las fondea con Friendbot.
 - **enviar-pago.js** 💸: Envía pagos entre cuentas.
 - **test-dotenv.js** 🔒: Prueba variables de entorno.
-- **package.json & package-lock.json** 📦: Mis dependencias, incluyendo @stellar/stellar-sdk.
+- **package.json** 📦: Mis dependencias, incluyendo @stellar/stellar-sdk.
 - **.gitignore** 🙈: Mantiene .env y node_modules fuera del repositorio.
 
 Gracias por pasarte por mi repositorio! Sigamos construyendo juntas 💖
